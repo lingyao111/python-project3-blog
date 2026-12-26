@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Yao’s notebook{% endblock %} · Field notes</title>
+  <link rel="stylesheet" href="{% static 'blogs/site.css' %}">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="{% url 'blogs:home' %}">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path fill="#c64322" d="M3 9 18 4v28L3 37zM21 4l16 5v28l-16-5z"/>
+        <path stroke="#fff9ed" stroke-width="2" d="m25 12 8 3m-8 3 8 3m-8 3 5 2"/>
+      </svg>Yao’s notebook
+    </a>
+    <div class="navlinks">
+      {% if user.is_authenticated %}
+        <span class="user">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
+        <a class="btn" href="{% url 'blogs:new' %}">+ New post</a>
+      {% else %}
+        <a class="link" href="{% url 'blogs:home' %}#posts">All posts</a>
+        <a class="btn" href="{% url 'login' %}">Sign in <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap"><span>Yao’s notebook</span><span>Shenzhen, China</span></footer>
+</body>
+</html>

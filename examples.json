@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Why a queue makes BFS work",
+    "text": "I drew six circles on paper and started at A. After visiting A, my queue held B and C. Visiting B added D and E behind C, so C still came next. That small detail explains why the search finishes one layer before starting another.\n\nBoth B and C lead to E. Marking E as visited when it enters the queue keeps it from being added twice."
+  },
+  {
+    "title": "A photo is a grid of patches",
+    "text": "A 224 by 224 image looks like one object to me. With 16 by 16 patches, a vision transformer gets 14 rows of 14 patches. I counted 196 patches and wondered why my array had 197 positions.\n\nThe extra position was a class token. Drawing that one extra box helped me track the shape of the array through the encoder."
+  }
+]

@@ -1,0 +1,14 @@
+{% extends 'blogs/base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="column">
+  <div class="sectionhead">
+    <a class="back" href="{% url 'blogs:home' %}#posts">← All posts</a>
+    {% if user.pk == post.owner_id %}<a class="btn" href="{% url 'blogs:edit' post.pk %}">Edit post</a>{% endif %}
+  </div>
+  <div class="overline">Post #{{ post.pk }} &nbsp; / &nbsp; {{ post.owner.username }}</div>
+  <h1>{{ post.title }}</h1>
+  <div class="small">Published <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y · H:i" }}</time> &nbsp; · &nbsp; by {{ post.owner.username }}</div>
+  <div class="prose">{{ post.text|linebreaks }}</div>
+</article>
+{% endblock %}

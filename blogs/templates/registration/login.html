@@ -1,0 +1,14 @@
+{% extends 'blogs/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="column login">
+  <div class="overline">Author access</div>
+  <h1>Sign in</h1>
+  <p>Sign in to write a post or edit your own work.</p>
+  <form method="post">
+    {% csrf_token %}{{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="actions"><button class="btn">Sign in</button><a href="{% url 'blogs:home' %}">Keep reading</a></div>
+  </form>
+</section>
+{% endblock %}

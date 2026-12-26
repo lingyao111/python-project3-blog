@@ -1,0 +1,12 @@
+{% extends 'blogs/base.html' %}
+{% block title %}403 · Edit denied{% endblock %}
+{% block content %}
+<section class="column denied">
+  <div class="overline">403 &nbsp; / &nbsp; Edit denied</div>
+  <h1>Only the author can edit this post.</h1>
+  <p>You’re signed in as <strong>{{ user.username }}</strong>. Post #{{ post.pk }} belongs to <strong>{{ post.owner.username }}</strong>.</p>
+  <p class="quote">{{ post.title }}</p>
+  <p>No changes were saved. You can still read the full post.</p>
+  <a class="btn" href="{{ post.get_absolute_url }}">Read post →</a>
+</section>
+{% endblock %}

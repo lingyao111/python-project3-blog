@@ -1,0 +1,12 @@
+{% extends 'blogs/base.html' %}
+{% block title %}Edit post #{{ post.pk }}{% endblock %}
+{% block content %}
+<section class="column">
+  <div class="overline">Post #{{ post.pk }} &nbsp; / &nbsp; {{ post.owner.username }}</div>
+  <h1>Edit post</h1>
+  <form method="post">
+    {% csrf_token %}{{ form.as_p }}
+    <div class="actions"><button class="btn">Save changes</button><a href="{{ post.get_absolute_url }}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

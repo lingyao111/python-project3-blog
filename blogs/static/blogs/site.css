@@ -1,0 +1,63 @@
+:root{--ink:#24263e;--paper:#fcf9f1;--muted:#55586a;--accent:#b53c1b;--rule:#d9d4c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(100% - 64px,1000px);margin-inline:auto}
+header{border-bottom:1px solid var(--rule)}
+nav,.navlinks,.brand,.actions,.sectionhead,footer{display:flex;align-items:center;gap:22px}
+nav,.sectionhead,footer{justify-content:space-between}
+nav{min-height:82px}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.link:hover,.row:hover h3{color:var(--accent)}
+.brand,.btn,.row,.back,.link{text-decoration:none}
+.brand,.sectionhead h2,h1,h3,.quote{font-family:Georgia,"Times New Roman",serif}
+.brand{font-size:26px;font-weight:700;gap:10px;letter-spacing:-.9px}
+button{cursor:pointer;font:inherit;border:none;color:inherit;background:none;padding:0}
+.navlinks,.actions,.back{font-size:15px;font-weight:600}
+.user{color:var(--accent);max-width:180px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:7px;background:var(--ink);color:white;padding:10px 19px;line-height:1.4;font-size:15px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--accent);color:white}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%;padding:43px 0 50px}
+.hero img{width:100%;max-width:350px;justify-self:end}
+.overline{color:var(--accent);font:700 13px/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:1.5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.3vw,48px);letter-spacing:-1.5px;line-height:1.09;margin:10px 0 16px}
+.hero h1{font-size:clamp(54px,7vw,80px);letter-spacing:-3px;margin:5px 0 12px}
+em,.arrow,.back{color:var(--accent)}
+.hero p{font-size:18px;max-width:540px;line-height:1.55;color:#414359}
+.sectionhead{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2{font-size:30px;letter-spacing:-.7px}
+.small,.date,footer{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:155px minmax(0,1fr) 33px;gap:24px;border-bottom:1px solid var(--rule);padding:21px 0 23px;align-items:start}
+.date{display:grid;gap:3px;margin-top:4px}
+time{font-variant-numeric:tabular-nums}
+.date time{font-weight:bold;color:var(--ink);font-size:16px}
+h3{font-size:27px;letter-spacing:-.55px;line-height:1.22}
+.row p{margin-top:6px;color:var(--muted);font-size:16px}
+.arrow{font-size:27px;text-align:right}
+footer.wrap{padding:22px 0 28px;margin-top:45px;border-top:1px solid var(--rule)}
+.column,.notice{max-width:760px;margin:40px auto}
+.notice{background:#dfefdf;padding:12px 18px;color:#205038;border-left:4px solid #558769;margin:24px auto -16px}
+.column .sectionhead{margin-bottom:30px;padding-bottom:18px;border-width:1px}
+.prose{margin-top:25px;font:21px/1.65 Georgia,serif}
+.prose p+p,.denied p{margin-top:15px}
+.column form p{margin:15px 0}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input,textarea{font:inherit;color:var(--ink);border:1px solid #a4a097;background:#fffefb;border-radius:6px;padding:10px 12px;width:100%;display:block;resize:vertical}
+:focus-visible{outline:3px solid #c64322;outline-offset:3px}
+.actions{margin-top:22px}
+.login{max-width:460px}
+.errorlist{color:#952612}
+.quote{padding:13px 20px;border-left:3px solid var(--accent);font-size:24px;background:#f5ecdf}
+.denied .btn{margin-top:22px}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{display:block;padding:34px 0}.hero img{display:none}
+  nav{flex-wrap:wrap;padding:14px 0;gap:10px}.navlinks{gap:14px;flex-wrap:wrap}
+  .brand{font-size:22px}.brand svg{width:29px}.btn{padding:9px 13px}
+  .row{grid-template-columns:minmax(0,1fr) 23px;gap:8px}
+  .date{grid-column:1 / -1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .date time{font-size:14px}h3{font-size:24px}.arrow{line-height:1.1}
+  .sectionhead{gap:6px}.small{font-size:13px}.user{max-width:125px}
+  .column{margin:32px auto}.prose{font-size:19px}footer.wrap{margin-top:28px}
+}
+.navlinks svg,.arrow svg{vertical-align:middle}

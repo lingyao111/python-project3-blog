@@ -1,0 +1,26 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="overline">Computer science journal</div>
+    <h1>Hi, I’m <em>Yao.</em></h1>
+    <p>I study artificial intelligence in Shenzhen. I write about algorithms, small Python projects and the mistakes that help me understand both.</p>
+  </div>
+  <img src="{% static 'blogs/graph.svg' %}" alt="Breadth-first traversal from A visits B and C, then D, E and F.">
+</section>
+<section id="posts">
+  <div class="sectionhead"><h2>All posts</h2><span class="small">{{ posts|length }} post{{ posts|length|pluralize }} · Newest first</span></div>
+  {% for post in posts %}
+    <a class="row" href="{{ post.get_absolute_url }}">
+      <div class="date"><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
+        <span>{{ post.date_added|date:"H:i" }} · {{ post.owner.username }}</span>
+      </div>
+      <div><h3>{{ post.title }}</h3><p>{{ post.text|truncatechars:92 }}</p></div>
+      <span class="arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+  {% empty %}
+    <p>There are no posts yet. <a href="{% url 'blogs:new' %}">Write the first post</a></p>
+  {% endfor %}
+</section>
+{% endblock %}
